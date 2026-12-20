@@ -1,0 +1,340 @@
+html:has(dialog.hpq[open]) {
+  overflow: hidden;
+}
+dialog.hpq {
+  --hpq-ink: #0b1423;
+  --hpq-blue: #124ff5;
+  --hpq-line: #d8dfe8;
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  padding: 0;
+  width: min(540px, 100vw);
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  color: var(--hpq-ink);
+  background: white;
+  border: 0;
+  border-radius: 0;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: left;
+  box-shadow: -12px 0 42px #08163017;
+}
+dialog.hpq[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog.hpq::backdrop {
+  background: rgb(8 20 43 / 42%);
+  backdrop-filter: blur(4px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.hpq[open] {
+    animation: hpq-in 0.28s cubic-bezier(0.15, 0.75, 0.22, 1);
+  }
+  @keyframes hpq-in {
+    from {
+      transform: translateX(100%);
+    }
+  }
+}
+.hpq [hidden] {
+  display: none !important;
+}
+.hpq :is(h2, h3, p, label, section, div, form) {
+  margin: 0;
+  padding: 0;
+}
+.hpq :is(input, textarea, button, a) {
+  font: inherit;
+  color: inherit;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.hpq button,
+.hpq a {
+  cursor: pointer;
+  background: none;
+  text-decoration: none;
+  padding: 0;
+  border: 0;
+}
+.hpq :focus-visible {
+  outline: 2px solid var(--hpq-blue);
+  outline-offset: 3px;
+}
+.hpq svg {
+  flex: none;
+}
+.hpq .hpq-top,
+.hpq .hpq-content,
+.hpq .hpq-bottom {
+  padding: 22px clamp(16px, 5.5vw, 32px);
+}
+.hpq .hpq-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--hpq-line);
+  padding-block: 15px;
+}
+.hpq h2 {
+  font-size: clamp(23px, 6vw, 29px);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+.hpq h3 {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.hpq .hpq-icon {
+  height: 42px;
+  width: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  flex: none;
+}
+.hpq .hpq-icon:hover {
+  background: #edf1f8;
+}
+.hpq .hpq-top button {
+  border: 1px solid var(--hpq-line);
+}
+.hpq .hpq-form {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.hpq .hpq-content {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.hpq .hpq-empty {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+}
+.hpq .hpq-empty svg {
+  width: 44px;
+  height: 44px;
+  color: var(--hpq-blue);
+  stroke-width: 1.25;
+}
+.hpq .hpq-empty p {
+  max-width: 320px;
+  margin-bottom: 12px;
+  color: #516074;
+}
+.hpq .hpq-empty a {
+  min-width: min(100%, 230px);
+}
+.hpq .hpq-link {
+  color: var(--hpq-blue);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+}
+.hpq .hpq-link:hover {
+  text-decoration: underline;
+}
+.hpq .hpq-row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) 42px;
+  gap: 16px;
+  align-items: start;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--hpq-line);
+}
+.hpq .hpq-row:first-child {
+  padding-top: 0;
+}
+.hpq .hpq-row img {
+  width: 100%;
+  height: 100px;
+  object-fit: contain;
+  display: block;
+}
+.hpq .hpq-row strong {
+  display: block;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.hpq .hpq-row p {
+  font-size: 13px;
+  color: #516074;
+  overflow-wrap: anywhere;
+  margin: 3px 0 9px;
+}
+.hpq .hpq-row label {
+  color: #34445c;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.hpq .hpq-row input {
+  width: 125px;
+  max-width: calc(100% - 23px);
+  height: 38px;
+  padding: 0 8px;
+}
+.hpq .hpq-row .hpq-icon {
+  color: #54657b;
+}
+.hpq .hpq-row .hpq-icon:hover {
+  color: #ba162d;
+  background: #fff2f3;
+}
+.hpq .hpq-items {
+  margin-bottom: 20px;
+}
+.hpq .hpq-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.hpq .hpq-fields label {
+  font-size: 14px;
+  font-weight: 550;
+}
+.hpq .hpq-fields small {
+  font-size: 13px;
+  color: #536278;
+  font-weight: 400;
+}
+.hpq .hpq-fields h3,
+.hpq .hpq-wide {
+  grid-column: 1/-1;
+}
+.hpq input,
+.hpq textarea {
+  font-size: 16px;
+  font-weight: 400;
+  border: 1px solid #b8c2d1;
+  display: block;
+  border-radius: 7px;
+  background: white;
+  color: var(--hpq-ink);
+  width: 100%;
+  padding: 11px 12px;
+  min-width: 0;
+}
+.hpq input::placeholder,
+.hpq textarea::placeholder {
+  color: #627183;
+  font-size: 14px;
+}
+.hpq .hpq-fields input,
+.hpq textarea {
+  margin-top: 5px;
+}
+.hpq textarea {
+  resize: vertical;
+  min-height: 74px;
+}
+.hpq .hpq-info {
+  color: #526075;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.hpq .hpq-bottom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  border-top: 1px solid var(--hpq-line);
+  padding-block: 16px max(16px, env(safe-area-inset-bottom));
+}
+.hpq [role='status'] {
+  grid-column: 1/-1;
+  color: #34445c;
+  font-size: 13px;
+}
+.hpq [role='status']:empty {
+  display: none;
+}
+.hpq .hpq-action {
+  background: #fff;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  min-height: 48px;
+  color: var(--hpq-ink);
+  font-weight: 550;
+  font-size: 14px;
+  line-height: 1.22;
+  border: 1px solid #bac5d4;
+  border-radius: 8px;
+  padding: 9px 12px;
+}
+.hpq .hpq-action:hover {
+  background: #f2f5fa;
+}
+.hpq .hpq-main {
+  grid-column: 1/-1;
+  background: var(--hpq-blue);
+  border-color: transparent;
+  color: #fff;
+  font-size: 15px;
+}
+.hpq .hpq-main:hover {
+  background: #093fcf;
+}
+@media (max-width: 460px) {
+  .hpq .hpq-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hpq .hpq-row {
+    grid-template-columns: 56px minmax(0, 1fr) 40px;
+    gap: 10px;
+  }
+  .hpq .hpq-action {
+    gap: 6px;
+    padding: 8px;
+    font-size: 13px;
+  }
+  .hpq .hpq-main {
+    font-size: 15px;
+  }
+  .hpq .hpq-bottom {
+    gap: 8px;
+  }
+}
+@media (max-width: 360px) {
+  .hpq .hpq-action:not(.hpq-main) svg {
+    display: none;
+  }
+}
+@media (max-height: 500px) {
+  dialog.hpq[open] {
+    display: block;
+    overflow-y: auto;
+  }
+  .hpq .hpq-content {
+    overflow: visible;
+  }
+  .hpq .hpq-top {
+    position: sticky;
+    top: 0;
+    background: white;
+    z-index: 1;
+  }
+}
