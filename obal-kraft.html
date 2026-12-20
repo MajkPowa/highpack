@@ -16,15 +16,19 @@
   <meta property="og:image" content="https://majkpowa.github.io/highpack/assets/kraft.webp">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="symbol.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="quote.css">
-  <link rel="stylesheet" href="shop.css">
-  <script defer src="products.js"></script>
-  <script defer src="templates.js"></script>
-  <script defer src="quote.js"></script>
-  <script defer src="main.js"></script>
-  <script defer src="catalog.js"></script>
-  <script defer src="shop.js"></script>
+
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="quote.css?v=3">
+  <link rel="stylesheet" href="shop.css?v=3">
+  <link rel="stylesheet" href="motion.css?v=3">
+  <script defer src="products.js?v=3"></script>
+  <script defer src="templates.js?v=3"></script>
+  <script defer src="quote.js?v=3"></script>
+  <script defer src="main.js?v=3"></script>
+  <script defer src="motion.js?v=3"></script>
+  <script defer src="catalog.js?v=3"></script>
+  <script defer src="viewer.js?v=3"></script>
+  <script defer src="shop.js?v=3"></script>
 </head>
 <body id="uvod" data-view="product" data-key="kraft">
   <a class="skip" href="#obsah">Přeskočit na obsah</a>
@@ -34,7 +38,7 @@
       <nav class="links" aria-label="Hlavní navigace">
         <button data-nav="produkty" aria-controls="mega" aria-expanded="false">Produkty <i data-icon="down"></i></button>
         <button data-nav="odvetvi" aria-controls="mega" aria-expanded="false">Odvětví <i data-icon="down"></i></button>
-        <a href="konfigurator.html">Konfigurátor</a>
+        <a href="konfigurator.html">3D konfigurátor</a>
         <a href="index.html#velkoobchod">Velkoobchod</a>
         <a href="kontakt.html">Kontakt</a>
       </nav>
@@ -48,16 +52,21 @@
     <div id="mega" hidden></div>
   </header>
   <main id="obsah" tabindex="-1"><div class="wrap catalog item-page"><div class="crumb"><a href="index.html">Úvod</a><span>/</span><a href="katalog.html">Katalog</a><span>/</span>Doypack kraft</div>
-      <div class="product-detail"><button type="button" class="detail-photo" aria-label="Zvětšit náhled" aria-pressed="false"><img src="assets/kraft.webp" alt="Doypack kraft"><span class="round"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6M7 10h6m-3-3v6"/></svg></span></button>
+      <div class="product-detail"><div class="detail-photo viewer" style="view-transition-name:pack-kraft"><div class="orbit"><div class="floor-shadow"></div><img class="still" src="assets/kraft.webp" alt="Doypack kraft">
+ <canvas tabindex="-1" aria-label="3D náhled. Tahem nebo šipkami otáčíte, Home obnoví pohled."></canvas></div>
+ <div class="studio-info"><span></span><b></b></div>
+ <div class="viewer-actions"><button type="button" class="round" data-tool="rotate" title="Otáčet model" aria-label="Otáčet model"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13c-3-3 1-7 8-7s10 3 10 6-4 5-10 5H5m4-4-4 4 4 4"/></svg></button><button type="button" class="round" data-tool="explode" title="Rozložit sestavu" aria-label="Rozložit sestavu"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 8 10-5 10 5-10 5z M2 12l10 5 10-5 M2 16l10 5 10-5"/></svg></button><button type="button" class="round" data-tool="zoom" title="Přiblížit detail" aria-label="Přiblížit detail"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6M7 10h6m-3-3v6"/></svg></button><button type="button" class="round" data-tool="light" title="Změnit osvětlení" aria-label="Změnit osvětlení"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z M12 3v18"/></svg></button></div>
+ <div class="studio-legend"><span>Ilustrační náhled</span><b></b></div></div>
       <form class="detail-form" id="product-form"><a class="kicker" href="katalog-doypack.html">Doypacky</a><h1>Doypack kraft<em>.</em></h1><p>Stojací sáček s kraftovým povrchem. U sypkých náplní uveďte vedle hmotnosti i potřebný vnitřní objem.</p>
       <dl><div><dt>Materiál</dt><dd>Papír a fólie</dd></div><div><dt>Barva</dt><dd>Přírodní</dd></div><div><dt>Uzavření</dt><dd>ZIP</dd></div></dl>
       <fieldset class="choices"><legend>Objem</legend><label><input type="radio" name="opt" value="250 ml" checked><span>250 ml</span></label><label><input type="radio" name="opt" value="500 ml" ><span>500 ml</span></label><label><input type="radio" name="opt" value="1 l" ><span>1 l</span></label></fieldset>
       <label class="amount"><strong>Počet kusů</strong><input type="number" value="1000" inputmode="numeric" min="1" step="1" max="999999999" name="qty" required></label><p id="spec" aria-live="polite"></p>
       <button class="btn primary">Přidat do poptávky <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+
       <div class="side-actions"><button type="button" class="text-link" id="share-variant">Kopírovat odkaz na variantu</button><button type="button" class="pick" data-compare="kraft">Porovnat</button><a data-comparison href="srovnani.html">Srovnání</a></div>
       <p class="note" role="status" id="shared" hidden></p><p id="variant-caption" class="note">Ilustrační vyobrazení.</p></form></div>
       <section class="recommend"><h2>Prohlédněte si také</h2><p>Porovnejte rozměry a závity. Těsnost a vhodnost pro konkrétní náplň ověřte před odběrem na vzorku.</p><div class="products"><div class="tile"><a class="prod" data-item="doypack" href="obal-doypack.html">
- <span class="product-photo"><img loading="lazy" src="assets/doypack.webp" alt=""></span>
+ <span class="product-photo" style="view-transition-name:pack-doypack"><img loading="lazy" src="assets/doypack.webp" alt=""></span>
  <span class="prod-name"><strong>Doypack se zipem</strong><span>500 ml / 250 ml / 1 l</span></span>
  <span class="prod-meta">Fólie · ZIP · Bílá</span>
  <span class="open-prod"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a><button type="button" class="pick" data-compare="doypack" aria-pressed="false">+ Porovnat</button></div></div></section></div></main>
@@ -67,12 +76,13 @@
         <div><a href="index.html" class="brand" aria-label="HIGHpack – úvod"><img alt="" src="symbol.svg" width="40" height="40"><span>HIGH<b>pack</b></span></a>
           <p>Velkoobchod s obaly<br>pro Česko a Slovensko</p></div>
         <div class="footlinks"><h2>Produkty</h2><div id="foot-products"><a href="katalog-pet.html">PET lahve</a><a href="katalog-hdpe.html">HDPE lahve</a><a href="katalog-kanystr.html">Kanystry</a><a href="katalog-uzaver.html">Uzávěry</a><a href="katalog-sprej.html">Rozprašovače a pumpy</a><a href="katalog-doypack.html">Doypacky</a></div></div>
-        <div class="footlinks"><h2>Pro firmy</h2><a href="index.html#odvetvi">Podle odvětví</a><a href="konfigurator.html">Konfigurátor</a><a href="index.html#velkoobchod">Velkoobchod</a><a href="index.html#o-nas">O nás</a><a href="index.html#otazky">Časté dotazy</a></div>
+        <div class="footlinks"><h2>Pro firmy</h2><a href="index.html#odvetvi">Podle odvětví</a><a href="konfigurator.html">3D konfigurátor</a><a href="index.html#velkoobchod">Velkoobchod</a><a href="index.html#o-nas">O nás</a><a href="index.html#otazky">Časté dotazy</a></div>
         <div><h2><a href="kontakt.html">Kontakt a poptávky</a></h2><a class="hp-email" href="mailto:info@highpack.cz">info@highpack.cz</a><p>Popište náplň, obal a plánovaný odběr.</p>
           <button class="btn primary" data-ask>Vlastní poptávka <i data-icon="arrow"></i></button></div>
       </div>
       <div class="foot-bottom"><span>© 2026 HIGHpack</span><button data-privacy>Soukromí a lokální data</button><button data-top>Nahoru <i data-icon="up"></i></button></div>
     </div>
+    <div class="wordmark" aria-hidden="true"><img src="symbol.svg" alt="">HIGH<b>pack</b></div>
   </footer>
   <dialog id="panel" aria-labelledby="dialog-title"></dialog>
   <noscript>Pro zobrazení interaktivního katalogu prosím povolte JavaScript.</noscript>

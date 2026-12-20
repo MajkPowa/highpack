@@ -11,32 +11,6 @@ for (const a of $$('.links a')) {
 if (['product', 'catalog'].includes(document.body.dataset.view)) {
   $('[data-nav="produkty"]').classList.add('active');
 }
-function changeSlide(step) {
-  if (!$('#showcase') || $('#showcase .previous')) return;
-  slide = (slide + step + slides.length) % slides.length;
-  const holder = $('#showcase');
-  const ghost = holder.firstElementChild;
-  holder.insertAdjacentHTML('beforeend', slideContent());
-  if (reduced()) {
-    ghost.remove();
-  } else {
-    ghost.inert = true;
-    ghost.setAttribute('aria-hidden', 'true');
-    ghost.classList.add('previous');
-    const incoming = holder.lastElementChild;
-    const edge = step > 0 ? 'inset(0 0 0 100%)' : 'inset(0 100% 0 0)';
-    const motion = incoming.animate(
-      [
-        { clipPath: edge, opacity: 1 },
-        { clipPath: 'inset(0 0 0 0)', opacity: 1 },
-      ],
-      { duration: 570, easing: 'cubic-bezier(.68,.02,.15,1)' },
-    );
-    motion.onfinish = motion.oncancel = () => ghost.remove();
-  }
-  $('#current').textContent = '0' + (slide + 1);
-  $('.meter div').style.transform = `translateX(${slide * 100}%)`;
-}
 function menu(type) {
   $$('[data-nav]').forEach((b) => b.setAttribute('aria-expanded', b.dataset.nav === type));
   mega.hidden = !type;
@@ -52,7 +26,7 @@ function menu(type) {
         : `<div class="mobile-links">${[
             ['katalog', 'Katalog produktů'],
             ['odvetvi', 'Odvětví'],
-            ['konfigurator', 'Konfigurátor'],
+            ['konfigurator', '3D konfigurátor'],
             ['velkoobchod', 'Velkoobchod'],
             ['o-nas', 'O nás'],
             ['kontakt', 'Kontakt'],

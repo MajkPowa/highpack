@@ -1,5 +1,13 @@
 'use strict';
 const paths = {
+  cube: 'm12 2 9 5v10l-9 5-9-5V7z M12 22V12L3 7 M12 12l9-5 M7.5 4.5l9 5',
+  rotate: 'M4 13c-3-3 1-7 8-7s10 3 10 6-4 5-10 5H5m4-4-4 4 4 4',
+  explode: 'm2 8 10-5 10 5-10 5z M2 12l10 5 10-5 M2 16l10 5 10-5',
+  light: 'M12 3a9 9 0 1 1 0 18 9 9 0 0 1 0-18z M12 3v18',
+  play: 'M7 4v16l13-8z',
+  pause: 'M8 5v14 M16 5v14',
+  descend: 'M12 3v18m-7-7 7 7 7-7',
+
   arrow: 'M4 12h16m-7-7 7 7-7 7',
   back: 'M20 12H4m7-7-7 7 7 7',
   up: 'M12 20V4m-7 7 7-7 7 7',
@@ -43,68 +51,110 @@ function routeURL(route) {
 const go = (href, text, extra = 'primary') =>
   `<a href="${routeURL(href)}" class="btn ${extra}">${text} ${ico('arrow')}</a>`;
 const link = (href, text) => go(href, text, 'text-link');
-const slides = [
-  {
-    art: 'hero',
-    eyebrow: 'Velkoobchod s obaly',
-    heading: 'Obaly pro<br>vaši výrobu',
-    intro:
-      'PET a HDPE lahve, kanystry, uzávěry a doypacky pro výrobce a distributory v Česku a na Slovensku.',
-    cta: ['katalog', 'Prohlédnout katalog'],
-    alt: 'Kanystr, doypack, jantarová lahev s pumpou a čirá PET lahev s uzávěry',
-    spots: [
-      [20, 49, 'kanystr'],
-      [64, 64, 'pet-amber'],
-      [82, 36, 'pet'],
-    ],
-  },
-  {
-    art: 'amber',
-    eyebrow: 'Obaly pro kosmetiku',
-    heading: 'Dávka po<br>dávce',
-    intro: 'Vyberte lahev pro jemné sérum i husté mýdlo. V poptávce upřesněte objem a způsob dávkování.',
-    cta: ['katalog/kosmetika', 'Obaly pro kosmetiku'],
-    alt: 'Tři jantarové lahve s černým dávkovačem',
-    spots: [[48, 52, 'pet-amber']],
-  },
-  {
-    art: 'macro',
-    eyebrow: 'Uzávěry a příslušenství',
-    heading: 'Záleží na<br>každém závitu',
-    intro: 'Spojte lahev se správným typem uzávěru. Začněte rozměrem hrdla a způsobem použití.',
-    cta: ['katalog/uzaver', 'Vybrat uzávěr'],
-    alt: 'Makro detail modrého víčka nad hrdlem čiré lahve',
-    spots: [
-      [48, 32, 'uzaver'],
-      [50, 66, 'pet'],
-    ],
-  },
-];
-let slide = 0;
-function slideContent() {
-  const s = slides[slide];
-  return `<div class="scene ${s.art}">
-  <div class="stage">
-    <picture><source media="(max-width:760px)" srcset="assets/${s.art}-mobile.webp"><img src="assets/${s.art}-wide.webp" fetchpriority="high" alt="${s.alt}"></picture>
-    <div class="pins">${s.spots.map(([x, y, id]) => `<button style="left:${x}%;top:${y}%" class="pin" data-product="${id}" aria-label="Detail – ${byId(id).name}">${ico('plus', 18)}<span>${byId(id).name}</span></button>`).join('')}</div>
-  </div>
-  <div class="wrap pitch">
-    <div class="kicker">${s.eyebrow}</div>
-    <h1>${s.heading}<em>.</em></h1>
-    <p>${s.intro}</p>
-    <div class="ctas">${go(...s.cta)}<a class="btn secondary" href="konfigurator.html">${ico('config')}Konfigurátor</a></div>
-  </div></div>`;
-}
+const slides = ['Čiré PET lahve', 'Nasazení uzávěru', 'Uzavřené lahve'];
 function hero() {
-  return `<section class="hero" aria-roledescription="karusel" aria-label="Nabídka obalů">
-   <div id="showcase" aria-live="polite">${slideContent()}</div>
-   <div class="slide-controls">
-    <button class="round" data-slide="-1" aria-label="Předchozí snímek">${ico('back')}</button>
-    <button class="round" data-slide="1" aria-label="Další snímek">${ico('arrow')}</button>
-    <span id="current">0${slide + 1}</span><div class="meter"><div style="transform:translateX(${slide * 100}%)"></div></div><span>03</span>
-   </div></section>`;
+  return `<section class="hero" aria-label="Obaly na výrobní lince">
+ <div class="film" aria-hidden="true">${slides.map((_, i) => `<div class="reel ${!i ? 'on' : ''}"><img ${!i ? 'fetchpriority="high"' : 'fetchpriority="low"'} src="assets/line-${i + 1}.webp" alt=""><video muted playsinline preload="none" data-src="assets/line-${i + 1}.mp4"></video></div>`).join('')}</div>
+ <div class="wrap headline">
+   <div class="eyebrow">Velkoobchod s obaly <span></span> CZ / SK</div>
+   <h1>Obaly pro <span>vaši výrobu.</span></h1>
+   <p>Lahve, kanystry, sáčky a uzávěry pro výrobce<br class="desk"> a distributory v Česku a na Slovensku.</p>
+   <div class="ctas">${go('katalog', 'Prohlédnout katalog')}<a class="btn glass" href="konfigurator.html">${ico('cube')} 3D konfigurátor</a></div>
+ </div>
+ <div class="wrap film-controls">
+   <div class="reel-nav"><button class="round" id="autoplay" aria-label="Pozastavit přehrávání">${ico('pause')}</button>
+   <span id="current">01</span><div class="film-meter">${slides.map((label, i) => `<button data-index="${i}" aria-label="${label}"><i></i></button>`).join('')}</div><span>03</span></div>
+   <a class="explore" href="#sestava" aria-label="Prozkoumat lahev">${ico('descend', 24)}</a>
+   <div class="reel-nav"><span id="shot-label">${slides[0]}</span><button class="round" data-slide="-1" aria-label="Předchozí záběr">${ico('back')}</button><button class="round" data-slide="1" aria-label="Další záběr">${ico('arrow')}</button></div>
+ </div></section>`;
 }
-
+function sequence(ship = false) {
+  const key = ship ? 'ship' : 'pet';
+  return `<div class="movie"><img loading="lazy" src="assets/${key}-still.webp" alt="${ship ? 'Kanystry na přepravní paletě' : 'Čirá PET lahev s modrým uzávěrem'}">
+ <canvas width="1152" height="1152" aria-hidden="true"></canvas>
+ ${ship ? '' : `<div class="soft-shadow"></div><div class="callouts"><a href="obal-uzaver.html">Uzávěr ${ico('jump', 14)}</a><a href="obal-pet.html">Závit 28/410 ${ico('jump', 14)}</a></div>`}
+ </div>`;
+}
+function story(ship = false) {
+  const scenes = ship
+    ? [
+        [
+          'Od vzorku <br>po paletu.',
+          'Před větším odběrem si vyžádejte vzorek. Ověřte, jak se obal plní, uzavírá a přepravuje.',
+          '<button class="btn" data-next>Ukázat balení ' + ico('descend') + '</button>',
+        ],
+        [
+          'Více kusů. <br>Jedna dodávka.',
+          'K různým objemům kanystrů můžete přidat i další typy obalů. Vše zahrňte do jedné poptávky.',
+          '<button class="btn" data-next>Celá paleta ' + ico('descend') + '</button>',
+        ],
+        [
+          'Pravidelný <br>odběr.',
+          'Kolik kusů budete potřebovat, jak často a kam je budeme zavážet? Připojte i první termín dodání.',
+          '<a class="btn primary" href="katalog-kanystr.html">Prohlédnout kanystry ' + ico('arrow') + '</a>',
+        ],
+      ]
+    : [
+        [
+          'Vše začíná <br>lahví.',
+          'Prohlédněte si čirou PET lahev od její siluety až po závit pod víčkem.',
+          '<button class="btn primary" data-next>Prozkoumat hrdlo ' + ico('descend') + '</button>',
+        ],
+        [
+          'Záleží na <br>závitu.',
+          'Hrdlo a uzávěr musí mít stejný závit. Těsnost ověřte na vzorku se svou náplní.',
+          '<button class="btn primary" data-next>Nasadit uzávěr ' + ico('descend') + '</button>',
+        ],
+        [
+          'Vaše <br>sestava.',
+          'Čirá PET lahev, 500 ml, modrý uzávěr. Upravte množství nebo si v konfigurátoru vyberte jiné provedení.',
+          `<form action="konfigurator.html"><input type="hidden" name="obal" value="pet"><input type="hidden" name="krok" value="3"><label><input aria-label="Počet kusů" type="number" name="ks" value="1000" min="1" max="999999999" required> ks</label><button class="btn primary">Pokračovat ${ico('arrow')}</button></form>`,
+        ],
+      ];
+  return `<section class="reveal ${ship ? 'trade' : 'pet-show'}" id="${ship ? 'velkoobchod' : 'sestava'}" data-sequence="${ship ? 'ship' : 'pet'}">
+ <div class="sticky"><div class="wrap story">
+ <div class="story-copy"><div class="kicker">${ship ? 'Velkoobchod / CZ + SK' : 'PET / 500 ml'}</div>
+ ${scenes.map(([h, p, cta], i) => `<div class="chapter" ${i ? 'hidden' : ''}><h2>${h.slice(0, -1)}<em>.</em></h2><p>${p}</p>${cta}</div>`).join('')}</div>
+ ${sequence(ship)}
+ <div class="deck">
+ <button class="round" data-play aria-label="Přehrát ukázku">${ico('play')}</button>
+ <div class="rail"><input type="range" min="0" max="1000" step="1" value="0" aria-label="Pozice v animaci – ${ship ? 'dodávka' : 'lahev'}">
+ <div class="steps">${(ship ? ['Kanystr', 'Balení', 'Paleta'] : ['Lahev', 'Hrdlo', 'Sestava']).map((name, i) => `<button data-jump="${i}">0${i + 1} &nbsp; ${name}</button>`).join('')}</div></div></div>
+ ${ship ? '<button data-ask class="under">Poptat dodávky ' + ico('jump', 16) + '</button>' : '<button class="under" data-light>' + ico('light', 18) + ' Světlo <b>Auto</b></button>'}
+ </div></div></section>`;
+}
+function assortment() {
+  return `<section class="showroom" id="produkty"><div class="wrap">
+ <div class="section-head"><h2>Typy obalů<em>.</em></h2>${link('katalog', 'Celý katalog')}</div>
+ <div class="collection"><div class="selection">${categories.map(([id, n], i) => `<button data-category="${i}" aria-pressed="${!i}"><small>0${i + 1}</small>${i === 4 ? 'Rozprašovače a pumpy' : n} ${ico('arrow', 25)}</button>`).join('')}</div>
+ <div class="showcase">${displaySet(0)}</div></div></div></section>`;
+}
+function displaySet(i) {
+  const [id, name] = categories[i],
+    pair = products.filter((p) => p.c === i);
+  const [title, tint] = [
+    ['PET', '#dce9fc'],
+    ['HDPE', '#d3e2e4'],
+    ['HDPE', '#dde3ee'],
+    ['PP', '#caddff'],
+    ['28/410', '#e3e3ed'],
+    ['ZIP', '#eee5d9'],
+  ][i];
+  return `<a class="exhibit" style="--tint:${tint}" href="katalog-${id}.html">
+ <span aria-hidden="true" class="material">${title}</span><span class="ground"></span>
+ <img class="mate" src="${pair[1].image}" alt="" loading="lazy"><img class="star" src="${pair[0].image}" alt="" loading="lazy">
+ <img class="front" src="${pair[1].image}" alt="" loading="lazy">
+ <span class="caption">${name} <span class="round">${ico('jump', 22)}</span></span></a>`;
+}
+function viewerUI(p) {
+  const tool = (name, label) =>
+    `<button type="button" class="round" data-tool="${name}" title="${label}" aria-label="${label}">${ico(name, 19)}</button>`;
+  return `<div class="orbit"><div class="floor-shadow"></div><img class="still" src="${p.image}" alt="${p.name}">
+ <canvas tabindex="-1" aria-label="3D náhled. Tahem nebo šipkami otáčíte, Home obnoví pohled."></canvas></div>
+ <div class="studio-info"><span></span><b></b></div>
+ <div class="viewer-actions">${tool('rotate', 'Otáčet model')}${tool('explode', 'Rozložit sestavu')}${tool('zoom', 'Přiblížit detail')}${tool('light', 'Změnit osvětlení')}</div>
+ <div class="studio-legend"><span>Ilustrační náhled</span><b></b></div>`;
+}
 function marketDetail(index) {
   const [id, n, img, copy, items] = markets[index];
   return `<div class="market-art">${photo(img, 'Ukázka obalů – ' + n)}</div><div class="market-bottom"><div><h3>${n}</h3><p>${copy}</p></div>${link('katalog/' + id, 'Vybrat obaly')}</div>`;
@@ -134,31 +184,16 @@ function home() {
   ];
   return (
     hero() +
-    `<section class="wrap range" id="produkty">
-     <div class="section-head"><h2>Typy obalů</h2>${link('katalog', 'Celý katalog')}</div>
-     <div class="categories">${categoryCards()}</div>
-   </section>
-   <section class="wrap feature" id="sestava">
-     <div class="technical">${photo('macro', 'Detail závitu a odděleného uzávěru')}
-       <button class="pin" style="top:27%;left:50%" data-product="uzaver" aria-label="Detail uzávěru">${ico('plus')}<span>Uzávěr</span></button>
-       <button class="pin" style="top:69%;left:47%" data-product="pet" aria-label="Detail lahve">${ico('plus')}<span>Lahev</span></button>
-     </div>
-     <div class="feature-text"><div class="kicker">Konfigurátor</div><h2>Sestavte si<br>vlastní obal<em>.</em></h2>
-       <p>Začněte tvarem lahve nebo kanystru. Zvolte objem, uzávěr a počet kusů. Celou sestavu pak přidáte do jedné poptávky.</p>
-       ${go('konfigurator', 'Spustit konfigurátor')}</div>
-   </section>
+    story() +
+    assortment() +
+    `
    <section class="wrap markets" id="odvetvi">
     <div class="market-left"><h2>Podle odvětví</h2>
       ${markets.map(([, n], i) => `<button data-market="${i}" aria-pressed="${i === 0}"><small>0${i + 1}</small>${n}${ico('arrow', 24)}</button>`).join('')}
     </div>
     <div id="industry" aria-live="polite">${marketDetail(0)}</div>
    </section>
-   <section class="trade" id="velkoobchod"><div class="wrap">
-    <div class="trade-photo">${photo('expedice', 'Ilustrační paleta kanystrů ve skladu')}</div>
-    <div class="trade-text"><div class="kicker">Velkoobchod</div><h2>Od vzorku<br>po paletu<em>.</em></h2>
-      <p>Plánujete první sérii, nebo pravidelné dodávky pro výrobu? Do poptávky uveďte předpokládanou spotřebu a místa vykládky.</p>
-      <button class="btn primary" data-ask>Poptat pravidelné dodávky ${ico('arrow')}</button></div>
-   </div></section>
+   ${story(true)}
    <section class="wrap about" id="o-nas"><div class="kicker">O HIGHpack</div>
     <div><h2>Obaly pro výrobu i distribuci.</h2><p>HIGHpack se zaměřuje na velkoobchodní dodávky obalů pro české a slovenské firmy. V jednom katalogu si vyberete lahve, kanystry, sáčky i příslušenství a připravíte společné zadání pro nacenění.</p>
     <p class="note">Vyobrazení a parametry slouží jako příklady. Dostupnost, minimální odběr a vhodnost pro konkrétní náplň je potřeba potvrdit před objednávkou.</p></div></section>
@@ -168,7 +203,7 @@ function home() {
 
 function productCard(p) {
   return `<div class="tile"><a class="prod" data-item="${p.id}" href="obal-${p.id}.html">
- <span class="product-photo"><img loading="lazy" src="${p.image}" alt=""></span>
+ <span class="product-photo" style="view-transition-name:pack-${p.id}"><img loading="lazy" src="${p.image}" alt=""></span>
  <span class="prod-name"><strong>${p.name}</strong><span>${p.options.join(' / ')}</span></span>
  <span class="prod-meta">${[p.material, p.neck, p.color].filter(Boolean).join(' · ')}</span>
  <span class="open-prod">${ico('arrow')}</span></a><button type="button" class="pick" data-compare="${p.id}" aria-pressed="false">+ Porovnat</button></div>`;

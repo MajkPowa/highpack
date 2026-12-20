@@ -359,128 +359,6 @@ em {
 .mini-markets a:hover {
   color: var(--blue);
 }
-/* Product campaign */
-.hero {
-  position: relative;
-  isolation: isolate;
-  background: #eef3f8;
-  overflow: hidden;
-  height: clamp(532px, 43.57vw, 850px);
-}
-#showcase,
-.scene,
-.stage,
-.stage:after,
-.stage picture,
-.pins,
-.pitch {
-  position: absolute;
-  inset: 0;
-}
-.scene {
-  --wash: #edf3fa;
-  background: var(--wash);
-  animation: fade 0.45s ease-out;
-}
-.scene.amber {
-  --wash: #fff2e4;
-}
-.scene.macro {
-  --wash: #e1f3ff;
-}
-.stage {
-  left: auto;
-  width: min(100%, 2010px);
-}
-.stage picture img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.stage:after {
-  content: '';
-  background: linear-gradient(90deg, var(--wash) 0%, var(--wash) 13%, transparent 51%);
-  pointer-events: none;
-}
-.pins {
-  inset: 8.52% 2.286% 7.54% 42.857%;
-  z-index: 2;
-}
-@media (min-width: 761px) {
-  .amber .stage:after {
-    background: linear-gradient(to right, var(--wash) 14%, #ffefdfef 31%, transparent 56%);
-  }
-  .amber .pins,
-  .macro .pins {
-    inset-block: 16.07% 0;
-  }
-  .macro .stage picture {
-    mask-image: linear-gradient(to right, transparent 11%, black 54%);
-  }
-}
-.pin {
-  position: absolute;
-  width: 34px;
-  height: 34px;
-  display: grid;
-  place-items: center;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  color: var(--blue);
-  background: #fff;
-  box-shadow:
-    0 2px 6px #0d338c29,
-    0 0 0 7px #ffffff57;
-  transition:
-    color 0.25s,
-    background 0.25s,
-    box-shadow 0.25s;
-}
-.pin svg {
-  stroke-width: 2.4;
-}
-.pin:hover,
-.pin:focus-visible {
-  background: var(--blue);
-  color: white;
-  box-shadow:
-    0 2px 12px #0d338c42,
-    0 0 0 9px #ffffff66;
-  z-index: 4;
-}
-.pin span {
-  position: absolute;
-  bottom: calc(100% + 15px);
-  background: #fff;
-  color: var(--ink);
-  box-shadow: 0 5px 16px #0e21331c;
-  padding: 9px 14px;
-  border-radius: 6px;
-  font-size: 13px;
-  font-weight: 580;
-  white-space: nowrap;
-  pointer-events: none;
-  opacity: 0;
-  transition: 0.23s;
-  transform: translateY(6px);
-}
-.pin:hover span,
-.pin:focus-visible span {
-  opacity: 1;
-  transform: none;
-}
-.pitch {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: flex-start;
-  pointer-events: none;
-  bottom: 8%;
-  animation: enter 0.55s both cubic-bezier(0.16, 0.76, 0.22, 1);
-}
-.pitch a {
-  pointer-events: auto;
-}
 .kicker {
   display: flex;
   align-items: center;
@@ -497,63 +375,6 @@ em {
   width: 30px;
   height: 2px;
   background: currentColor;
-}
-.pitch h1 {
-  font-size: clamp(60px, 5.75vw, 115px);
-  font-weight: 610;
-  line-height: 1.015;
-  letter-spacing: -0.064em;
-  margin: clamp(20px, 1.6vw, 30px) 0 clamp(18px, 1.5vw, 32px);
-}
-.pitch p {
-  font-size: clamp(16px, 1.28vw, 23px);
-  line-height: 1.55;
-  max-width: min(36vw, 26em);
-  color: #435164;
-}
-.ctas {
-  gap: 13px;
-  margin-top: clamp(24px, 2.35vw, 44px);
-}
-.ctas .btn {
-  min-height: clamp(50px, 3.83vw, 66px);
-  font-size: clamp(14px, 1.06vw, 18px);
-}
-.ctas .secondary {
-  border-color: #9caabb;
-}
-.slide-controls {
-  position: absolute;
-  bottom: 6.5%;
-  left: max(var(--pad), (100% - 1800px)/2);
-  gap: 10px;
-  font-size: 13px;
-  font-weight: 550;
-  color: #556378;
-  font-variant-numeric: tabular-nums;
-}
-.slide-controls button,
-#current {
-  color: var(--ink);
-}
-#current {
-  margin-left: 15px;
-}
-.meter {
-  height: 2px;
-  width: clamp(80px, 7vw, 126px);
-  background: #c9d2df;
-  margin: 0 3px;
-}
-.meter div {
-  height: 100%;
-  width: 33.333%;
-  background: var(--blue);
-  transition: transform 0.4s;
-}
-/* Shelf */
-.range {
-  padding: clamp(38px, 3.7vw, 74px) 0 var(--block);
 }
 .section-head,
 .market-bottom,
@@ -630,66 +451,10 @@ em {
 .prod:hover img {
   transform: scale(1.055);
 }
-/* Feature and trade stories */
-.feature,
-.trade .wrap,
 .markets,
 .about,
 .faq {
   display: grid;
-  align-items: center;
-  grid-template-columns: 1fr 1fr;
-}
-.feature {
-  background: #edf4fc;
-  border-radius: 14px;
-  overflow: hidden;
-}
-.feature-text,
-.trade-text {
-  padding: 5vw;
-}
-.feature-text h2,
-.trade h2 {
-  margin: 24px 0;
-}
-.feature-text p,
-.trade p,
-.about p {
-  font-size: clamp(16px, 1.18vw, 22px);
-  max-width: 32em;
-}
-.feature-text .btn,
-.trade-text .btn {
-  margin-top: 32px;
-}
-.technical,
-.trade-photo {
-  height: 100%;
-  border-radius: 0;
-  min-height: 420px;
-  overflow: hidden;
-}
-.technical img,
-.trade-photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.technical img {
-  object-position: center top;
-}
-.technical {
-  background: #b4dbf8;
-}
-.technical:before {
-  content: '';
-  display: block;
-  height: 4%;
-}
-.technical img {
-  height: 96%;
-  mask-image: linear-gradient(transparent, #000 1%);
 }
 .markets {
   padding-block: var(--block);
@@ -747,32 +512,6 @@ em {
 .market-bottom p {
   max-width: 35em;
   margin-top: 12px;
-}
-.trade {
-  background: #0b1423;
-  overflow: hidden;
-  color: white;
-}
-.trade .wrap {
-  position: relative;
-  min-height: 460px;
-}
-.trade-photo {
-  position: absolute;
-  left: 50%;
-  width: calc(50vw + 1px);
-  top: 0;
-  overflow: hidden;
-}
-.trade-text {
-  padding-left: 0;
-}
-.trade .kicker,
-.trade em {
-  color: #8ab1ff;
-}
-.trade p {
-  color: #c4cede;
 }
 .about,
 .faq {
@@ -1258,59 +997,6 @@ dd {
 .detail-form .text-link {
   margin-top: 10px;
 }
-/* Configuration */
-.config {
-  display: grid;
-  grid-template-columns: 46% 54%;
-  margin-top: 36px;
-  border-radius: 14px;
-  border: 1px solid var(--line);
-  overflow: hidden;
-}
-.model {
-  border-radius: 0;
-  position: relative;
-  background: linear-gradient(145deg, #f6f9fc, #e8eef5);
-  min-height: 550px;
-}
-.model-label,
-.model-desc {
-  position: absolute;
-  inset: 28px 30px auto;
-  display: flex;
-  font-size: 15px;
-  font-weight: 580;
-  justify-content: space-between;
-}
-.assembly {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: absolute;
-  inset: 12% 8% 23%;
-  mix-blend-mode: multiply;
-  animation: enter 0.42s;
-}
-.assembly img {
-  width: 95%;
-  height: 100%;
-}
-
-.model-desc {
-  inset: auto 10px 5%;
-  align-items: center;
-  flex-direction: column;
-  gap: 3px;
-  font-weight: 450;
-}
-.model-desc strong {
-  font-size: 20px;
-  letter-spacing: -0.04em;
-}
-.model-desc small {
-  color: var(--muted);
-  margin-top: 4px;
-}
 .settings nav {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1381,43 +1067,6 @@ dd {
   }
   to {
     opacity: 1;
-  }
-}
-@media (min-width: 2010px) {
-  .stage {
-    right: calc((100vw - 2010px) / 2);
-    mask-image: linear-gradient(to left, transparent, #000 4%);
-  }
-}
-@media (max-width: 1219px) and (min-width: 761px) {
-  .stage {
-    height: 44vw;
-    top: 50%;
-    transform: translateY(-50%);
-    mask-image: linear-gradient(transparent, #000 7%, #000 95%, transparent);
-  }
-  .pitch h1 {
-    font-size: 5.9vw;
-  }
-  .ctas {
-    gap: 9px;
-  }
-  .ctas .btn {
-    padding-inline: 16px;
-    gap: 12px;
-  }
-  .hero {
-    height: clamp(465px, 47vw, 532px);
-  }
-  .pitch p {
-    max-width: 39vw;
-  }
-  .slide-controls {
-    bottom: 5%;
-  }
-  .slide-controls .round {
-    height: 39px;
-    width: 39px;
   }
 }
 @media (max-width: 1100px) {
@@ -1492,56 +1141,9 @@ dd {
   #mega {
     padding-top: 8px;
   }
-  .ctas .btn {
-    font-size: 13px;
-    padding-inline: 12px;
-    gap: 8px;
-    min-height: 46px;
-  }
-  .pin {
-    width: 30px;
-    height: 30px;
-    box-shadow: 0 0 0 5px #ffffff66;
-  }
-  .pitch p {
-    font-size: 15px;
-  }
-  .feature-text,
-  .trade-text {
-    padding: 32px;
-  }
-  .trade-text {
-    padding-left: 0;
-  }
-  .technical,
-  .trade-photo {
-    min-height: 350px;
-  }
-  .feature-text p,
-  .trade-text p {
-    font-size: 15px;
-  }
   .filters .search-bar {
     width: 100%;
     flex-basis: 100%;
-  }
-  .config {
-    grid-template-columns: 39% 61%;
-  }
-  .settings {
-    padding: 22px;
-  }
-  .slide-controls {
-    gap: 8px;
-  }
-  .kicker {
-    font-size: 10px;
-  }
-  .technical img {
-    object-fit: cover;
-  }
-  .detail-form {
-    padding: 28px 20px;
   }
   .product-detail {
     grid-template-columns: 38% 62%;
@@ -1587,175 +1189,6 @@ dd {
     width: 18px;
     min-width: 18px;
     height: 18px;
-  }
-  .hero {
-    height: auto;
-  }
-  #showcase,
-  .scene,
-  .stage,
-  .pitch {
-    position: relative;
-    inset: auto;
-  }
-  .scene {
-    display: flex;
-    flex-direction: column;
-  }
-  .pitch {
-    order: -1;
-    padding: 36px 0 0;
-    align-items: flex-start;
-  }
-  .kicker {
-    font-size: 10px;
-    gap: 9px;
-  }
-  .kicker:before {
-    width: 23px;
-  }
-  .pitch h1 {
-    font-size: clamp(44px, 11.9vw, 68px);
-    margin: 15px 0;
-    line-height: 1.02;
-  }
-  .pitch p {
-    font-size: clamp(15px, 3vw, 18px);
-    max-width: 30em;
-    line-height: 1.52;
-  }
-  .ctas {
-    margin-top: 22px;
-    width: 100%;
-    gap: 10px;
-  }
-  .ctas .btn {
-    min-height: 48px;
-    font-size: clamp(13px, 3.35vw, 15px);
-    gap: 8px;
-    padding: 0 12px;
-  }
-  .ctas .btn svg {
-    width: 18px;
-  }
-  .ctas .primary {
-    flex: 1;
-    max-width: 238px;
-  }
-  .ctas .secondary {
-    flex: 0 1 43%;
-    max-width: 182px;
-  }
-  .stage .pin:last-child span {
-    right: -15px;
-  }
-  .stage .pin:first-child span {
-    left: -15px;
-  }
-  .stage {
-    width: 100%;
-    margin: 0 auto;
-    aspect-ratio: 1536/1264;
-    height: auto;
-    overflow: hidden;
-  }
-  .scene.previous {
-    position: absolute;
-    inset: 0;
-  }
-  .stage picture {
-    inset: 0;
-    display: block;
-  }
-  .stage:after {
-    background: linear-gradient(var(--wash), transparent 14%, transparent 84%, var(--wash));
-  }
-  .pins {
-    inset: 10.126% 0 8.86%;
-  }
-  .slide-controls {
-    position: relative;
-    inset: auto;
-    background: var(--wash, #edf3fa);
-    padding: 3px var(--pad) 19px;
-    justify-content: center;
-    gap: 8px;
-  }
-  .hero:has(.amber) .slide-controls {
-    background: #fff2e4;
-  }
-  .hero:has(.macro) .slide-controls {
-    background: #e1f3ff;
-  }
-  .slide-controls .round {
-    height: 38px;
-    width: 38px;
-  }
-  .pin {
-    width: 28px;
-    height: 28px;
-  }
-  .pin span {
-    font-size: 11px;
-  }
-  .range {
-    padding-top: 32px;
-  }
-  .section-head h2 {
-    font-size: 30px;
-  }
-  .section-head {
-    margin-bottom: 16px;
-  }
-  .text-link {
-    font-size: 14px;
-    gap: 5px;
-  }
-  .categories {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .category {
-    aspect-ratio: 0.86;
-  }
-  .category > span {
-    padding: 15px 13px 0;
-    font-size: 16px;
-  }
-  .feature,
-  .trade .wrap,
-  .markets,
-  .about,
-  .faq {
-    grid-template-columns: 100%;
-    gap: 22px;
-  }
-  .feature {
-    gap: 0;
-  }
-  .technical,
-  .trade-photo {
-    position: relative;
-    left: 0;
-    min-height: 0;
-    aspect-ratio: 1.5;
-    width: 100%;
-  }
-  .feature-text {
-    padding: 28px;
-  }
-  .feature-text h2,
-  .trade h2 {
-    margin-block: 16px;
-  }
-  .trade .wrap {
-    padding-block: var(--block);
-  }
-  .trade-text {
-    padding: 0;
-  }
-  .trade-photo {
-    order: 2;
-    border-radius: 8px;
   }
   .market-left {
     display: flex;
@@ -1929,25 +1362,6 @@ dd {
   .search-bar input {
     font-size: 16px;
   }
-  .config {
-    margin-top: 24px;
-  }
-  .model {
-    min-height: 290px;
-  }
-  .model-label {
-    inset: 14px 18px auto;
-  }
-  .model-desc {
-    bottom: 12px;
-    font-size: 13px;
-  }
-  .model-desc strong {
-    font-size: 17px;
-  }
-  .assembly {
-    inset: 10% 12% 27%;
-  }
   .settings nav {
     gap: 6px;
     margin-bottom: 20px;
@@ -1999,113 +1413,10 @@ dd {
   .section-head h2 {
     font-size: 26px;
   }
-  .pitch h1 {
-    font-size: 11.5vw;
-  }
   .foot-bottom {
     font-size: 11px;
   }
   .choices span {
     padding-inline: 10px;
-  }
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .feature-text,
-    .trade-text,
-    .about > div,
-    .market-left,
-    .faq > div {
-      animation: entry-up linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 36%;
-    }
-    .trade-photo img {
-      animation: unveil linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 58%;
-    }
-  }
-}
-@keyframes entry-up {
-  from {
-    opacity: 0.16;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-@keyframes unveil {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .stage picture:after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(105deg, transparent 37%, #ffffff52 50%, transparent 62%) no-repeat;
-    background-size: 240% 100%;
-    background-position: 0 0;
-    opacity: 0;
-    animation: studio-light 3.8s 0.2s cubic-bezier(0.15, 0.55, 0.3, 1);
-  }
-  .stage .pin {
-    animation: mark 0.6s 0.35s ease-out backwards;
-  }
-  .stage .pin:nth-child(2) {
-    animation-delay: 0.51s;
-  }
-  .stage .pin:nth-child(3) {
-    animation-delay: 0.67s;
-  }
-  .stage .pin:focus-visible {
-    animation: none;
-  }
-  .config .settings h2 {
-    animation: enter 0.3s ease-out;
-  }
-  #mega:not([hidden]) > .wrap {
-    animation: enter 0.24s ease-out;
-  }
-}
-@keyframes studio-light {
-  0% {
-    background-position: 100% 0;
-    opacity: 0;
-  }
-  20%,
-  65% {
-    opacity: 0.72;
-  }
-  100% {
-    background-position: 0 0;
-    opacity: 0;
-  }
-}
-@keyframes mark {
-  from {
-    opacity: 0;
-    scale: 0.7;
-  }
-  to {
-    opacity: 1;
-    scale: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
   }
 }

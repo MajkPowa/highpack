@@ -96,7 +96,7 @@
     const p = byId(id),
       form = $('#product-form'),
       photo = $('.detail-photo'),
-      img = photo.querySelector('img');
+      display = initStudio(photo);
     const choices = form.elements;
     for (const [key, allowed] of [
       ['opt', p.options],
@@ -115,26 +115,14 @@
     function preview() {
       const opt = choices.opt.value,
         cap = choices.cap?.value;
-      const art = variantImage(p, cap);
-      if (img.getAttribute('src') !== art) {
-        img.src = art;
-        if (!reduced() && img.animate)
-          img.animate(
-            [
-              { opacity: 0.25, transform: 'translateY(12px)' },
-              { opacity: 1, transform: 'none' },
-            ],
-            { duration: 280 },
-          );
-      }
-      img.alt = p.name + ' ' + specLine(p, opt, cap);
+      display(p, opt, cap);
       const n = choices.qty.valueAsNumber;
       const q = new URLSearchParams({ opt });
       if (cap) q.set('cap', cap);
       if (choices.qty.validity.valid) q.set('ks', n);
       if (location.protocol !== 'file:') history.replaceState(null, '', '?' + q);
       if (p.caps)
-        for (const a of $$('.links a[href^="konfigurator.html"]')) {
+        for (const a of $$('.links a[href^="konfigurator.html"],.to-config')) {
           a.href = 'konfigurator.html?obal=' + id + '&krok=2&' + q;
         }
       $('#spec').textContent = [
@@ -145,15 +133,8 @@
         .join(' · ');
       $('#shared').hidden = true;
       $('#variant-caption').textContent =
-        cap === 'Bez uzávěru' && id.startsWith('kanystr')
-          ? 'Ilustrační snímek s uzávěrem. Do poptávky přidáme samotný kanystr.'
-          : 'Ilustrační zobrazení. Dostupnost a vhodnost pro náplň ověříme před objednávkou.';
+        'Ilustrační model. Dostupnost i vhodnost pro náplň ověříme před objednávkou.';
     }
-    photo.onclick = () => {
-      const on = photo.classList.toggle('zoom');
-      photo.setAttribute('aria-pressed', on);
-      photo.setAttribute('aria-label', on ? 'Zmenšit náhled' : 'Zvětšit náhled');
-    };
     form.oninput = preview;
     form.onsubmit = (e) => {
       e.preventDefault();
@@ -197,24 +178,4 @@
     if (e.persisted) location.reload();
   });
   if (location.hash === '#poptavka') Quote.open();
-  if ('IntersectionObserver' in window && !reduced()) {
-    const show = new IntersectionObserver(
-      (rows) => {
-        for (const r of rows)
-          if (r.isIntersecting) {
-            show.unobserve(r.target);
-            r.target.animate?.(
-              [
-                { opacity: 0, transform: 'translateY(22px)' },
-                { opacity: 1, transform: 'none' },
-              ],
-              { duration: 530, easing: 'cubic-bezier(.22,.75,.19,1)' },
-            );
-          }
-      },
-      { threshold: 0.08 },
-    );
-    for (const el of $$('.range .category,.feature-text,.trade-photo,.market-art,.recommend,.buy-step'))
-      show.observe(el);
-  }
 })();

@@ -67,7 +67,7 @@ function catalog(id) {
       .join('')}</select>`;
   main.innerHTML = `<div class="wrap catalog">${breadcrumb('Katalog')}
    <div class="section-head"><h1>${market ? market[1] : group ? categoryName(categories.indexOf(group)) : 'Katalog produktů'}<em>.</em></h1>
-   <a class="btn secondary" href="konfigurator.html">${ico('config')}Konfigurátor</a></div>
+   <a class="btn secondary" href="konfigurator.html">${ico('cube')}3D konfigurátor</a></div>
    <p class="note">${market ? market[3] : 'Ukázky provedení pro velkoobchodní poptávku. Dostupnost a kompatibilitu je potřeba ověřit podle náplně.'}</p>
    <nav class="tabs" aria-label="Kategorie produktů">${[['', 'Vše'], ...categories, ...(market ? [market] : [])].map(([k, n]) => `<a href="katalog${k ? '-' + k : ''}.html" ${k === (group || market ? id : '') ? 'aria-current="page"' : ''}>${k === 'sprej' ? 'Rozprašovače a pumpy' : n}</a>`).join('')}</nav>
    <div class="filters">${searchField('in-catalog')}
@@ -129,6 +129,37 @@ function catalog(id) {
   };
   update();
 }
+// The still remains usable while WebGL starts, on older devices or on context loss.
+function initStudio(el) {
+  let viewer;
+  try {
+    viewer = window.Highpack3D?.mount(el);
+  } catch {
+    el.classList.remove('ready');
+  }
+  const fallback = el.querySelector('.still');
+  if (!viewer) {
+    el.classList.add('still-only');
+    const btn = el.querySelector('[data-tool="zoom"]');
+    btn.onclick = () => {
+      const on = el.classList.toggle('zoom');
+      btn.setAttribute('aria-pressed', String(on));
+      btn.setAttribute('aria-label', on ? 'Zmenšit náhled' : 'Zvětšit náhled');
+    };
+  }
+  return (p, opt, cap, step = null) => {
+    const image = variantImage(p, cap);
+    if (fallback.getAttribute('src') !== image) fallback.src = image;
+    fallback.alt = p.name + ' ' + specLine(p, opt, cap);
+    el.querySelector('.studio-info span').textContent = [p.material, opt].join('  /  ');
+    el.querySelector('.studio-info b').textContent = p.neck;
+    el.querySelector('.studio-legend b').textContent = cap || p.name;
+    el.querySelector('.studio-legend span').textContent = viewer
+      ? '3D  /  Tažením otáčejte'
+      : 'Ilustrační náhled';
+    viewer?.set(p, opt, cap, step);
+  };
+}
 const notice = `<p class="note">Ilustrační vyobrazení. Přesné provedení, cenu a kompatibilitu je potřeba potvrdit před objednávkou.</p>`;
 function add(p, opt, cap, qty) {
   dismiss();
@@ -142,6 +173,8 @@ function add(p, opt, cap, qty) {
 }
 function variantImage(p, cap) {
   const keys = {
+    kanystr: ['kanystr', 'kanystr-open'],
+    'kanystr-xl': ['kanystr-xl', 'kanystr-xl-open'],
     pet: ['pet', 'pet-spray', 'pet-pump', 'pet-open'],
     hdpe: ['hdpe', 'hdpe-spray', 'hdpe-pump', 'hdpe-open'],
     'pet-amber': ['pet-amber', 'amber-cap', 'amber-open'],
@@ -157,12 +190,13 @@ function configure(params, share) {
   let cap = p.caps.find((c) => c === params.get('cap')) || p.caps[0];
   let qty = /^[1-9]\d{0,8}$/.test(params.get('ks')) ? params.get('ks') : 1000;
   let step = ['1', '2', '3'].includes(params.get('krok')) ? Number(params.get('krok')) - 1 : 0;
-  main.innerHTML = `<section class="wrap builder">${breadcrumb('Konfigurátor')}
-   <h1>Konfigurátor obalu<em>.</em></h1>
-   <div class="config"><div class="model"></div><div class="settings">
+  main.innerHTML = `<section class="builder">
+   <div class="config"><div class="model viewer">${viewerUI(p)}</div><div class="settings">
+   <h1>Konfigurátor<em>.</em></h1>
    <nav aria-label="Kroky konfigurace"></nav><form id="wizard"></form>
    </div></div></section>`;
   const form = $('#wizard');
+  const display = initStudio($('.model'));
   function updateURL() {
     const state = new URLSearchParams({ obal: p.id, opt, cap, krok: step + 1 });
     if (qty) state.set('ks', qty);
@@ -171,25 +205,7 @@ function configure(params, share) {
   }
   function preview() {
     updateURL();
-    const art = variantImage(p, cap);
-    const previewLabel =
-      cap === 'Bez uzávěru' && p.id.startsWith('kanystr')
-        ? 'Ilustrační náhled s uzávěrem'
-        : 'Ilustrační náhled';
-    const model = $('.model');
-    if (!model.firstChild)
-      model.innerHTML =
-        '<div class="model-label"></div><div class="assembly"><img alt=""></div><div class="model-desc" aria-live="polite"></div>';
-    const img = model.querySelector('img');
-    model.querySelector('.model-label').innerHTML = `<span>${p.material}</span>${opt}`;
-    model.querySelector('.model-desc').innerHTML =
-      `<strong>${p.name}</strong><span>${p.neck} · ${cap}</span><small>${previewLabel}</small>`;
-    if (img.getAttribute('src') !== art) {
-      img.src = art;
-      img.alt = p.name + ' · ' + previewLabel;
-      if (!reduced() && img.animate)
-        img.animate([{ opacity: 0.18 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' });
-    }
+    display(p, opt, cap, step);
   }
   function draw() {
     $('.config nav').innerHTML = ['Obal', 'Provedení', 'Množství']
@@ -200,8 +216,8 @@ function configure(params, share) {
       .join('');
     form.innerHTML =
       [
-        `<h2>Vyberte lahev nebo kanystr</h2><div class="base-set">${bases.map((b) => `<label><input type="radio" name="base" value="${b.id}" ${p === b ? 'checked' : ''}><span><img src="${b.image}" alt="">${b.name}</span></label>`).join('')}</div><p class="note">Samostatné příslušenství a sáčky najdete v <a href="katalog.html">katalogu</a>.</p>`,
-        `<h2>Objem a uzavření</h2>${options('opt', 'Požadovaný objem', p.options, opt)}${options('cap', 'Typ uzavření', p.caps, cap)}<p class="note">Požadovaný závit ${p.neck}. Náhled ukazuje vzorové provedení. Pro konkrétní kombinaci doporučujeme vyžádat vzorek.</p>`,
+        `<h2>Vyberte obal</h2><div class="base-set">${bases.map((b) => `<label><input type="radio" name="base" value="${b.id}" ${p === b ? 'checked' : ''}><span><img src="${b.image}" alt="">${b.name}</span></label>`).join('')}</div><p class="note">Ilustrační modely. Příslušenství a sáčky najdete v <a href="katalog.html">katalogu</a>.</p>`,
+        `<h2>Vyberte provedení</h2>${options('opt', 'Objem', p.options, opt)}${options('cap', 'Typ uzavření', p.caps, cap)}<p class="note">Požadovaný závit ${p.neck}. Náhled ukazuje vzorové provedení. Pro konkrétní kombinaci doporučujeme vyžádat vzorek.</p>`,
         `<h2>Vaše sestava</h2><dl>${[
           ['Obal', p.name],
           ['Objem', opt],
@@ -222,6 +238,15 @@ function configure(params, share) {
         if (form.reportValidity()) share(location.href, $('#shared'));
       };
     }
+    $('.config').dataset.phase = step;
+    if (!reduced())
+      form.animate?.(
+        [
+          { opacity: 0, transform: 'translateY(14px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 480, easing: 'cubic-bezier(.2,.8,.2,1)' },
+      );
     preview();
   }
   function next(i) {
@@ -230,7 +255,7 @@ function configure(params, share) {
     form.querySelector('h2').setAttribute('tabindex', '-1');
     form.querySelector('h2').focus({ preventScroll: true });
     const mobile = matchMedia('(max-width:760px)').matches;
-    const dest = step === 2 && mobile ? $('.settings') : $('.config');
+    const dest = $('.config');
     if (
       mobile ||
       dest.getBoundingClientRect().top < $('#head').offsetHeight ||
@@ -239,11 +264,11 @@ function configure(params, share) {
       dest.scrollIntoView({ block: 'start', behavior: reduced() ? 'instant' : 'smooth' });
   }
   $('.config').onclick = (e) => {
-    const b = e.target.closest('[data-step]');
+    const b = e.target.closest('button[data-step]');
     if (b) next(+b.dataset.step);
   };
   form.oninput = ({ target: t }) => {
-    if (t.name === 'base') {
+    if (t.name === 'base' && p.id !== t.value) {
       p = byId(t.value);
       opt = p.options[0];
       cap = p.caps[0];
