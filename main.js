@@ -20,17 +20,16 @@ function menu(type) {
   }
   let content =
     type === 'produkty'
-      ? `<div class="categories">${categoryCards()}</div>${link('katalog', 'Prohlédnout celý katalog')}`
+      ? `<div class="categories">${categoryCards()}</div>${link('katalog', 'Celý katalog')}`
       : type === 'odvetvi'
-        ? `<div class="mini-markets">${markets.map(([id, n, img]) => `<a href="katalog-${id}.html">${photo(img, '')}<span>${n}${ico('jump', 17)}</span></a>`).join('')}</div>`
+        ? `<div class="market-grid">${marketCards()}</div>`
         : `<div class="mobile-links">${[
-            ['katalog', 'Katalog produktů'],
-            ['odvetvi', 'Odvětví'],
-            ['konfigurator', '3D konfigurátor'],
-            ['velkoobchod', 'Velkoobchod'],
-            ['o-nas', 'O nás'],
-            ['kontakt', 'Kontakt'],
+            ['katalog', 'Katalog obalů'],
+            ['konfigurator', 'Konfigurátor'],
+            ['objednavka', 'Jak objednat'],
+            ['odvetvi', 'Obaly podle odvětví'],
             ['otazky', 'Časté dotazy'],
+            ['kontakt', 'Kontakt'],
           ]
             .map(([id, n]) => link(id, n))
             .join('')}</div>`;
@@ -48,7 +47,7 @@ function dismiss() {
 }
 function privacy() {
   dialog(
-    `<h2 id="dialog-title">Soukromí a lokální data</h2><p>Položky poptávky se ukládají do tohoto prohlížeče, pokud to umožňuje. Odebráním všech položek je vymažete. Kontaktní údaje ve formuláři zůstanou v paměti pouze po dobu otevření stránky.</p><p>V okně tisku si můžete poptávku uložit do PDF. Při přípravě e-mailu předáte vyplněné údaje výchozí poštovní aplikaci. Zprávu pro info@highpack.cz odešlete po kontrole v poštovní aplikaci. Tento web nemá analytické ani reklamní sledování.</p>`,
+    `<h2 id="dialog-title">Ochrana soukromí</h2><p>Položky poptávky se ukládají pouze do vašeho prohlížeče, pokud to umožňuje. Vymažete je odebráním z poptávky. Kontaktní údaje ve formuláři zůstanou v paměti jen po dobu otevření stránky.</p><p>Při odeslání se vyplněné údaje předají vaší poštovní aplikaci. Zprávu pro info@highpack.cz odesíláte sami. Web nepoužívá analytické ani reklamní sledování.</p>`,
     'legal',
   );
 }
@@ -65,11 +64,7 @@ document.addEventListener('click', (e) => {
     dismiss();
     if (b.hash === '#obsah') main.focus();
   } else if (d.nav) menu(b.getAttribute('aria-expanded') === 'true' ? null : d.nav);
-  else if (d.slide) changeSlide(Number(d.slide));
-  else if (d.market) {
-    $$('[data-market]').forEach((el) => el.setAttribute('aria-pressed', el === b));
-    $('#industry').innerHTML = marketDetail(d.market);
-  } else if (d.product && byId(d.product)) location.href = 'obal-' + d.product + '.html';
+  else if (d.product && byId(d.product)) location.href = 'obal-' + d.product + '.html';
   else if ('search' in d) openSearch();
   else if ('cart' in d) Quote.open();
   else if ('ask' in d) {
@@ -77,7 +72,6 @@ document.addEventListener('click', (e) => {
     b.closest('.trade') ? Quote.repeat() : Quote.ask();
   } else if ('dismiss' in d) panel.close();
   else if ('privacy' in d) privacy();
-  else if ('top' in d) window.scrollTo({ top: 0, behavior: reduced() ? 'instant' : 'smooth' });
 });
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.addEventListener('keydown', (e) => {
@@ -85,29 +79,8 @@ document.addEventListener('keydown', (e) => {
     $('[data-nav][aria-expanded=true]')?.focus();
     menu(null);
   }
-  if (e.target.closest('.hero') && ['ArrowRight', 'ArrowLeft'].includes(e.key))
-    changeSlide(e.key === 'ArrowRight' ? 1 : -1);
 });
 $('#head').addEventListener('focusout', (e) => {
   if (!mega.hidden && e.relatedTarget && !$('#head').contains(e.relatedTarget)) menu(null);
 });
 matchMedia('(max-width:970px)').addEventListener('change', () => menu(null));
-let touch;
-document.addEventListener(
-  'touchstart',
-  (e) => {
-    touch = e.target.closest('.hero') ? e.touches[0] : null;
-  },
-  { passive: true },
-);
-document.addEventListener(
-  'touchend',
-  (e) => {
-    if (!touch) return;
-    const dx = e.changedTouches[0].clientX - touch.clientX,
-      dy = e.changedTouches[0].clientY - touch.clientY;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > 1.5 * Math.abs(dy)) changeSlide(dx < 0 ? 1 : -1);
-    touch = null;
-  },
-  { passive: true },
-);
